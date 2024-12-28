@@ -11,7 +11,7 @@ public:
 	~Renderer();
 private:	
 	void initialize_game();
-	// void handle_events(); // handles the main application events
+	//void handle_events(); // handles the main application events
 	void handle_game_events(); // handles the events when the game is playing
 	void handle_score_events(); // handles events for score viewing
 	std::vector<std::string> initialize_board() const;

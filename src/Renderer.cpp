@@ -85,6 +85,19 @@ void Renderer::initialize_game()
 		return;
 	}
 
+	load_icon("C:\\Users\\zulul\\Documents\\pacman\\files\\resources\\sprites\\intro.PNG");
+	SDL_RenderSetLogicalSize(this->GameRenderer, this->width, this->height);
+
+	float StartX = 0;
+	int StartY = height / 5.0f;
+	int EndX = static_cast<int>(width / 2.0 - START_HEIGHT / 2.0);
+	int EndY = static_cast<int>(width / 2.0 - START_HEIGHT / 2.0);
+
+	while (!render_intro(StartX, StartY, EndX, EndY)) {
+		StartX += some_math(EndX);
+		delay();
+	}
+
 	set_cell_size();
 	GameWindow = SDL_CreateWindow("Pacman", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1107, 600, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
 	GameRenderer = SDL_CreateRenderer(GameWindow, -1, SDL_RENDERER_ACCELERATED);
