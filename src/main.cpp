@@ -2,7 +2,8 @@
 
 
 int main(int argc,char** argv) {
+
 	Renderer RenderingEngine;
 	RenderingEngine.run();
-	return 0;
+	return RUN_SUCCESS;
 }

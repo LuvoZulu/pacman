@@ -54,6 +54,7 @@ SDL_Rect pacman::pacman_update(Board& One,float DeltaTime)
 {
     Position.y = get_pacman_pos(One).first;
     Position.x = get_pacman_pos(One).second;
+    //pacmanPosition += pacmanSpeed * deltaSeconds; // Move based on DeltaTime
 
     switch (Direction) {
     case FIRST_SOUTH:
@@ -79,6 +80,36 @@ SDL_Rect pacman::pacman_update(Board& One,float DeltaTime)
 
     One[Position.y][Position.x] = PACMANC;
     return SDL_Rect();
+}
+
+int pacman::handle_pacman_movement(Board& One, int Index, float DeltaTime)
+{
+    int PacmanX = get_pacman_pos(One).first;
+    int PacmanY = get_pacman_pos(One).second;
+
+    switch (this->Direction)
+    {
+        case FIRST_SOUTH:
+        case SECOND_SOUTH:
+            PacmanY += static_cast<int>(round(PacmanSpeed * DeltaTime));
+            break;
+        case FIRST_EAST:
+        case SECOND_EAST:
+            PacmanX += static_cast<int>(round(PacmanSpeed * DeltaTime));
+            break;
+        case FIRST_NORTH:
+        case SECOND_NORTH:
+            PacmanY -= static_cast<int>(round(PacmanSpeed * DeltaTime));
+            break;
+        case FIRST_WEST:
+        case SECOND_WEST:
+            PacmanX -= static_cast<int>(round(PacmanSpeed * DeltaTime));
+            break;
+    }
+
+    One[PacmanY][PacmanX] = PACMANC;
+
+    return Index == 1 ? 0 : 1;
 }
 
 void pacman::pacman_move(SDL_Event event, Board& One,float DeltaTime)// I think I dont need to include pacman as a parameter here
@@ -117,4 +148,6 @@ void pacman::pacman_move(SDL_Event event, Board& One,float DeltaTime)// I think 
             break;
     }
     pacman_update(One,DeltaTime);
+
+    return NOTHING;
 }

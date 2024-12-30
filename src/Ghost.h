@@ -1,5 +1,5 @@
 #pragma once
-#include "pacman.cpp"
+#include "pacman.h"
 
 class Ghost
 {

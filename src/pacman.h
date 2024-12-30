@@ -7,7 +7,8 @@
 class pacman {
 public:
 	int SpriteNum;
-
+	int Direction;
+	std::vector<std::string> Loc;
 public:
 	pacman() : Direction(-1), lives(2), State("alive"), Score(0), PacmanSpeed(100.0f), SpriteNum(0), PacmanSprites(nullptr) {
 
@@ -32,26 +33,6 @@ public:
 		Loc.push_back("C:\\Users\\zulul\\Documents\\pacman\\files\\resources\\sprites\\logo.png");
 
 	}
-	inline void pacman_move(SDL_Event, Board& One,float DeltaTime);
-	inline SDL_Texture* LoadSprites(SDL_Renderer* renderer, int rowIndex, int colIndex, const std::string pacLocation) const;
-	~pacman() {
-		Direction = -1;
-		lives = -1;
-		State = "";
-		Score = -1;
-		SDL_DestroyTexture(PacmanSprites);
-	}
-private:
-	int Direction;
-	int Score;
-	const float PacmanSpeed;
-	int lives;
-	std::string State;
-	SDL_Texture* PacmanSprites;
-	SDL_Rect Position;
-	std::vector<std::string> Loc;
-	std::vector<std::pair<int, int>> SpriteCord;
-private:
 	inline std::pair<int, int> get_pacman_pos(std::vector<std::string> map) {
 		for (size_t row = 0; row < map.size(); row++)
 		{
@@ -65,8 +46,26 @@ private:
 		}
 		return std::pair<int, int>();
 	}
+	void pacman_move(SDL_Event, Board& One,float DeltaTime);
+	SDL_Texture* LoadSprites(SDL_Renderer* renderer, int rowIndex, int colIndex, const std::string pacLocation) const;
+	~pacman() {
+		Direction = -1;
+		lives = -1;
+		State = "";
+		Score = -1;
+		SDL_DestroyTexture(PacmanSprites);
+	}
+	int handle_pacman_movement(Board& One, int Index, float DeltaTime);
 private:
-	inline SDL_Rect pacman_update(Board& One,float DeltaTime);
+	int Score;
+	const float PacmanSpeed;
+	int lives;
+	std::string State;
+	SDL_Texture* PacmanSprites;
+	SDL_Rect Position;
+	std::vector<std::pair<int, int>> SpriteCord;
+private:
+	inline SDL_Rect pacman_update(Board &One,float DeltaTime);
 };
 
 #endif //PACMAN_H
